@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solver de Crucigramas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="main-container">
+        <h1>Crucigrama Solver</h1>
+        
+        <div class="control-panel">
+            <div class="select-wrapper">
+                <select id="algo-select">
+                    <option value="dfs">DFS (Backtracking)</option>
+                    <option value="bfs">BFS (Anchura)</option>
+                </select>
+            </div>
+            <button class="btn-primary" onclick="solveGame()">Resolver</button>
+        </div>
+
+        <div class="workspace">
+            <div id="board"></div>
+
+            <div class="stats-card">
+                <div class="stats-title">Métricas de Ejecución</div>
+                <div class="stat-row">
+                    <span class="stat-label">Estado</span>
+                    <span id="status-badge" class="status-badge">Esperando</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Algoritmo</span>
+                    <span id="algo-used" class="stat-value">-</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Tiempo</span>
+                    <span id="time-taken" class="stat-value">0.0000 s</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Nodos Visitados</span>
+                    <span id="nodes-visited" class="stat-value">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div style="width: 100%; max-width: 900px; margin-top: 20px;">
+            <h3 style="color: #64748b; font-size: 0.9rem; margin-bottom: 10px;">Generación del Árbol (Log de ejecución):</h3>
+            <div id="execution-log" class="log-container">
+                <div class="log-entry">> Esperando ejecución...</div>
+            </div>
+        </div>
+        </div> <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+
